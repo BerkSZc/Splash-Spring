@@ -761,6 +761,7 @@ public class XmlImportService {
                     payroll.setCompany(company);
                     payroll.setBankName(Objects.requireNonNullElse(tx.getBank_title(), ""));
                     payroll.setBankBranch(Objects.requireNonNullElse(tx.getBranch(), ""));
+                    payroll.setEndorsedCustomer(Objects.requireNonNullElse(tx.getEndorsed_customer(), ""));
 
                     // Varsayılan tip çek olsun (XML'den çek-senet ayrımı da yapılabilir)
                     payroll.setPayrollType(PayrollType.CHEQUE);

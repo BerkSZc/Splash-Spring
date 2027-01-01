@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import html2pdf from "html2pdf.js";
 import { useSendMail } from "../../../../backend/store/useSendMail.js";
 import { generateInvoiceHTML } from "../../../utils/printHelpers.js";
+import LoadingScreen from "../../../components/LoadingScreen.jsx";
 
 const DEFAULT_BODY =
   "Sayın Yetkili,\n\nSeçili faturalar ekte PDF belgesi olarak bilgilerinize sunulmuştur.\n\nİyi çalışmalar dileriz.";
@@ -155,6 +156,24 @@ export default function SendBulkMailModal({
   };
 
   const isBusy = loading || isConvertingPdf;
+
+  if (isBusy) {
+    return createPortal(
+      <div className="fixed inset-0 z-[1000000]">
+        <LoadingScreen
+          message={
+            isConvertingPdf ? "FATURALAR HAZIRLANIYOR" : "MAİL GÖNDERİLİYOR"
+          }
+          subMessage={
+            isConvertingPdf
+              ? `Faturalar PDF formatına dönüştürülüyor (${convertingProgress.current} / ${convertingProgress.total})...`
+              : "Faturalar ekleniyor ve e-posta sunucusuna iletiliyor, lütfen bekleyiniz..."
+          }
+        />
+      </div>,
+      document.body,
+    );
+  }
 
   return createPortal(
     <div className="fixed modal-container inset-0 w-screen h-screen bg-black/85 backdrop-blur-md z-[999999] flex items-center justify-center p-4 select-none">

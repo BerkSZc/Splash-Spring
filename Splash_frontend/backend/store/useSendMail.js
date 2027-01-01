@@ -20,11 +20,15 @@ export const useSendMail = create((set) => ({
   },
   getLastMailLog: async () => {
     try {
+      set({ loading: true });
       const res = await axiosInstance.get("/mail/last-log");
       return res.data?.data || res.data;
     } catch (error) {
       console.error("Son mail logu alınamadı:", error);
+      set({ loading: false });
       return null;
+    } finally {
+      set({ loading: false });
     }
   },
 }));

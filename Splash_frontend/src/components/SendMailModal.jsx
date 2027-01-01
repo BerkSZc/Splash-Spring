@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import html2pdf from "html2pdf.js";
 import { useSendMail } from "../../backend/store/useSendMail.js";
+import LoadingScreen from "./LoadingScreen.jsx";
+import { createPortal } from "react-dom";
 
 const DEFAULT_BODY =
   "Sayın Müşterimiz,\n\nFaturanız ekte PDF belgesi olarak bilgilerinize sunulmuştur.\n\nİyi çalışmalar dileriz.";
@@ -124,8 +126,26 @@ export default function SendMailModal({
 
   const isBusy = loading || isConvertingPdf;
 
-  return (
-    <div className="fixed inset-0 w-screen h-screen bg-black/85 backdrop-blur-md z-[9999] flex items-center justify-center p-4 select-none">
+  if (isBusy) {
+    return createPortal(
+      <div className="fixed inset-0 z-[1000000]">
+        <LoadingScreen
+          message={
+            isConvertingPdf ? "FATURA HAZIRLANIYOR" : "MAİL GÖNDERİLİYOR"
+          }
+          subMessage={
+            isConvertingPdf
+              ? "Fatura PDF formatına dönüştürülüyor, lütfen bekleyiniz..."
+              : "Belge ekleniyor ve e-posta sunucusuna iletiliyor..."
+          }
+        />
+      </div>,
+      document.body,
+    );
+  }
+
+  return createPortal(
+    <div className="fixed modal-container inset-0 w-screen h-screen bg-black/85 backdrop-blur-md z-[999999] flex items-center justify-center p-4 select-none">
       <div className="bg-[#0f172a] border border-gray-800 p-8 rounded-[2.5rem] w-full max-w-lg shadow-2xl space-y-6 relative z-10">
         <div className="flex justify-between items-center">
           <h3 className="text-xl font-bold text-white flex items-center gap-2">
@@ -194,25 +214,14 @@ export default function SendMailModal({
             </button>
             <button
               type="submit"
-              disabled={isBusy}
-              className="flex-1 py-3 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold rounded-xl transition shadow-lg flex items-center justify-center gap-2"
+              className="flex-1 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition shadow-lg flex items-center justify-center gap-2"
             >
-              {isBusy ? (
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                  <span className="text-xs">
-                    {isConvertingPdf
-                      ? "PDF Hazırlanıyor..."
-                      : "Gönderiliyor..."}
-                  </span>
-                </div>
-              ) : (
-                "Gönder"
-              )}
+              Gönder
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
