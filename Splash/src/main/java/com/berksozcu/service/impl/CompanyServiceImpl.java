@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.sql.DataSource;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -34,6 +35,8 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class CompanyServiceImpl implements ICompanyService {
+    private static final BigDecimal MAX_INVOICE_TOP_MARGIN = BigDecimal.valueOf(15);
+
     @Autowired
     private DataSource dataSource;
 
@@ -109,6 +112,7 @@ public class CompanyServiceImpl implements ICompanyService {
                 company.setInvoiceDescription(Objects.requireNonNullElse(companyDto.getInvoiceDescription(), "").toUpperCase());
                 company.setVdNo(Objects.requireNonNullElse(companyDto.getVdNo(), ""));
                 company.setCompanyAddress(Objects.requireNonNullElse(companyDto.getCompanyAddress(), "").toUpperCase());
+                company.setInvoiceTopMargin(normalizeTopMargin(companyDto.getInvoiceTopMargin()));
                 company.setUser(user);
                 Company savedCompany = companyRepository.save(company);
 
@@ -137,6 +141,10 @@ public class CompanyServiceImpl implements ICompanyService {
         company.setInvoiceDescription(Objects.requireNonNullElse(companyDto.getInvoiceDescription(), "").toUpperCase());
         company.setCompanyAddress(Objects.requireNonNullElse(companyDto.getCompanyAddress(), "").toUpperCase());
         company.setVdNo(Objects.requireNonNullElse(companyDto.getVdNo(), ""));
+        // Alanı göndermeyen eski istemciler kayıtlı değeri sıfırlamasın
+        if (companyDto.getInvoiceTopMargin() != null) {
+            company.setInvoiceTopMargin(normalizeTopMargin(companyDto.getInvoiceTopMargin()));
+        }
         Company savedCompany = companyRepository.save(company);
         return convertToDto(savedCompany);
     }
@@ -272,11 +280,18 @@ public class CompanyServiceImpl implements ICompanyService {
         }
     }
 
+    // Üst boşluk 0-15 cm aralığında tutulur, boş değer 0 sayılır
+    private BigDecimal normalizeTopMargin(BigDecimal value) {
+        if (value == null) return BigDecimal.ZERO;
+        return value.max(BigDecimal.ZERO).min(MAX_INVOICE_TOP_MARGIN);
+    }
+
     private CompanyDto convertToDto(Company company) {
         CompanyDto companyDto = new CompanyDto();
         companyDto.setId(company.getId());
         companyDto.setName(company.getName());
         companyDto.setInvoiceDescription(company.getInvoiceDescription());
+        companyDto.setInvoiceTopMargin(normalizeTopMargin(company.getInvoiceTopMargin()));
         companyDto.setSchemaName(company.getSchemaName());
         companyDto.setCompanyAddress(company.getCompanyAddress());
         companyDto.setVdNo(company.getVdNo());

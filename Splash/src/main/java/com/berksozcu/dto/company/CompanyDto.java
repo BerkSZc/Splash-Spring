@@ -2,6 +2,7 @@ package com.berksozcu.dto.company;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,6 +18,8 @@ public class CompanyDto {
     private String companyAddress;
 
     private String invoiceDescription;
+
+    private BigDecimal invoiceTopMargin;
 
     private String sourceSchema;
 

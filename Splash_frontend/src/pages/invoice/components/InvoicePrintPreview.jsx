@@ -20,6 +20,8 @@ export default function InvoicePrintPreview({
   const usdRate = Number(printItem?.usdSellingRate || 0);
   const eurRate = Number(printItem?.eurSellingRate || 0);
 
+  const topMargin = Number(company?.invoiceTopMargin) || 0;
+
   const isPurchase = printItem?.invoiceType === "purchase";
   const typeTitle = isPurchase ? "Satın Alma Faturası" : "Satış Faturası";
   const primaryColor = isPurchase ? "#111827" : "#1e3a8a";
@@ -62,7 +64,10 @@ export default function InvoicePrintPreview({
 
         {/* Önizleme Alanı */}
         <div className="flex-1 overflow-y-auto p-4 md:p-12 bg-gray-800/30 flex justify-center items-start">
-          <div className="bg-white w-[210mm] min-h-[297mm] p-[12mm] shadow-2xl text-black font-sans origin-top transform scale-[0.65] md:scale-95 lg:scale-100 rounded-lg">
+          <div
+            className="bg-white w-[210mm] min-h-[297mm] p-[12mm] shadow-2xl text-black font-sans origin-top transform scale-[0.65] md:scale-95 lg:scale-100 rounded-lg"
+            style={topMargin > 0 ? { paddingTop: `${topMargin}cm` } : undefined}
+          >
             <div className="pb-6 mb-8 flex justify-between items-start border-b border-gray-200">
               <div className="flex flex-col gap-1 text-left">
                 <h2 className="text-lg font-extrabold text-blue-900 leading-tight">
