@@ -77,12 +77,12 @@ export default function ContextMenu({
           <button
             onClick={(e) => {
               e.stopPropagation();
-              onView(invoice);
+              onDelete(invoice);
               onClose();
             }}
-            className="w-full text-left px-4 py-2.5 hover:bg-yellow-500/20 text-yellow-400 rounded-xl flex items-center gap-2.5 transition text-sm border-t border-gray-800/50"
+            className="w-full text-left px-4 py-2.5 hover:bg-red-500/20 text-red-400 rounded-xl flex items-center gap-2.5 transition text-sm border-t border-gray-800/50"
           >
-            <span>👁️</span> İncele
+            <span>🗑️</span> Sil
           </button>
 
           <button
@@ -104,12 +104,12 @@ export default function ContextMenu({
           <button
             onClick={(e) => {
               e.stopPropagation();
-              onDelete(invoice);
+              onView(invoice);
               onClose();
             }}
-            className="w-full text-left px-4 py-2.5 hover:bg-red-500/20 text-red-400 rounded-xl flex items-center gap-2.5 transition text-sm border-t border-gray-800/50"
+            className="w-full text-left px-4 py-2.5 hover:bg-yellow-500/20 text-yellow-400 rounded-xl flex items-center gap-2.5 transition text-sm border-t border-gray-800/50"
           >
-            <span>🗑️</span> Sil
+            <span>👁️</span> İncele
           </button>
         </>
       )}

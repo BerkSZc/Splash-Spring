@@ -506,6 +506,7 @@ public class XmlExportService {
                 ptxXml.setDueDate(Objects.requireNonNullElse(payroll.getExpiredDate(), LocalDate.now()).format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
                 ptxXml.setDate(Objects.requireNonNullElse(payroll.getTransactionDate(), LocalDate.now()).format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
                 ptxXml.setAmount(safeGet(payroll.getAmount()).setScale(2, RoundingMode.HALF_UP).toString());
+                ptxXml.setEndorsed_customer(Objects.requireNonNullElse(payroll.getEndorsedCustomer(), ""));
                 payrollTxXmls.add(ptxXml);
             }
             transactionsXml.setList(payrollTxXmls);

@@ -96,7 +96,6 @@ public class MailService implements IMailService {
             helper.setText(request.getHtmlContent() != null ? request.getHtmlContent() : "", true);
 
             if (request.getAttachments() != null && !request.getAttachments().isEmpty()) {
-                System.out.println("👉 [BACKEND] Gelen Toplam Ek Sayısı: " + request.getAttachments().size());
 
                 for (MailAttachmentDto att : request.getAttachments()) {
                     if (att.getBase64Data() != null && !att.getBase64Data().trim().isEmpty()) {
@@ -124,9 +123,7 @@ public class MailService implements IMailService {
                                 .replace("Ç", "C");
 
                         helper.addAttachment(safeName, new ByteArrayResource(pdfBytes), "application/pdf");
-                        System.out.println("👉 [BACKEND] Ek Maile Bağlandı: " + safeName + " (" + pdfBytes.length + " bytes)");
                     } else {
-                        System.out.println("⚠️ [BACKEND] Bir ekin base64Data alanı boş geldi!");
                     }
                 }
             }
@@ -135,11 +132,9 @@ public class MailService implements IMailService {
                 String fileName = request.getAttachFileName() != null ? request.getAttachFileName() : "Belge.pdf";
                 helper.addAttachment(fileName, new ByteArrayResource(pdfBytes), "application/pdf");
             } else {
-                System.out.println("⚠️ [BACKEND] Hiçbir dosya eki bulunamadı!");
             }
 
             mailSender.send(mimeMessage);
-            System.out.println("✅ [BACKEND] Mail sunucuya başarıyla teslim edildi.");
         } catch (Exception e) {
             e.printStackTrace();
             throw new BaseException(new ErrorMessage(MessageType.GECERSIZ_MAIL));

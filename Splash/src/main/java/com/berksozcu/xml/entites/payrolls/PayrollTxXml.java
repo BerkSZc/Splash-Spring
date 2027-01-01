@@ -22,4 +22,8 @@ public class PayrollTxXml {
     private String branch; // Banka Şubesi
     @XmlElement(name = "DATE")
     private String date; // İşlem Tarihi
+
+    //BORDRONUN CARİ EDİLDİĞİ MÜŞTERİ
+    @XmlElement(name = "ENDORSED_CUSTOMER")
+    private String endorsed_customer;
 }
