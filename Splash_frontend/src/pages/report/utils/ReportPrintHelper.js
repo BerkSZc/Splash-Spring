@@ -1,5 +1,11 @@
 export const handleReportPrint = (items, typeLabel) => {
-  const printWindow = window.open("", "_blank");
+  const printWindow = window.open(
+    "about:blank?action=print",
+    "_blank",
+    "width=1000, height=800",
+  );
+  if (!printWindow) return;
+
   const date = new Date().toLocaleDateString("tr-TR");
 
   // Toplamları hesapla
@@ -80,11 +86,13 @@ export const handleReportPrint = (items, typeLabel) => {
               window.print(); 
               window.onafterprint = function() { window.close(); };
             }, 300);
+            };
         </script>
       </body>
     </html>
   `;
 
+  printWindow.document.open();
   printWindow.document.write(htmlContent);
   printWindow.document.close();
 };

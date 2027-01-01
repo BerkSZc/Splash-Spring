@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,6 +33,10 @@ public class Company {
 
     @Column(name = "invoice_description")
     private String invoiceDescription;
+
+    //Fatura yazdırılırken sayfanın üstünden bırakılacak boşluk (cm)
+    @Column(name = "invoice_top_margin", precision = 4, scale = 2)
+    private BigDecimal invoiceTopMargin;
 
     @ManyToOne
     @JoinColumn(name = "user_id")

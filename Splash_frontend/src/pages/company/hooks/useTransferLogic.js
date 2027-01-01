@@ -6,6 +6,11 @@ import toast from "react-hot-toast";
 import { useVoucher } from "../../../../backend/store/useVoucher.js";
 import { useAuthentication } from "../../../../backend/store/useAuthentication.js";
 
+const isTopMarginValid = (value) => {
+  const margin = Number(value || 0);
+  return margin >= 0 && margin <= 15;
+};
+
 export const useTransferLogic = () => {
   const { year, years, changeYear, addYear, setYears, removeYear } = useYear();
   const { tenant, changeTenant } = useTenant();
@@ -38,6 +43,7 @@ export const useTransferLogic = () => {
     companyAddress: "",
     vdNo: "",
     invoiceDescription: "",
+    invoiceTopMargin: "",
   });
 
   useEffect(() => {
@@ -137,11 +143,14 @@ export const useTransferLogic = () => {
       companyAddress: company.companyAddress || "",
       vdNo: company.vdNo || "",
       invoiceDescription: company.invoiceDescription || "",
+      invoiceTopMargin: company.invoiceTopMargin ?? 0,
     });
   };
 
   const handleUpdateCompany = async () => {
     if (!editingCompany.name) return toast.error("Şirket adı boş olamaz");
+    if (!isTopMarginValid(editingCompany.invoiceTopMargin))
+      return toast.error("Fatura üst boşluğu 0 ile 15 cm arasında olmalı");
 
     const payload = {
       schemaName: editingCompany.schemaName,
@@ -149,6 +158,7 @@ export const useTransferLogic = () => {
       companyAddress: editingCompany.companyAddress,
       vdNo: editingCompany.vdNo,
       invoiceDescription: editingCompany.invoiceDescription,
+      invoiceTopMargin: Number(editingCompany.invoiceTopMargin) || 0,
     };
 
     try {
@@ -182,19 +192,26 @@ export const useTransferLogic = () => {
 
   const handleCreateCompany = async () => {
     if (!newCompData.name) return toast.error("Lütfen şirket adını doldurun");
+    if (!isTopMarginValid(newCompData.invoiceTopMargin))
+      return toast.error("Fatura üst boşluğu 0 ile 15 cm arasında olmalı");
 
     const currentTenant = localStorage.getItem("tenant");
     const source =
       currentTenant && currentTenant !== "undefined" ? currentTenant : "splash";
 
     try {
-      await addCompany({ ...newCompData, sourceSchema: source });
+      await addCompany({
+        ...newCompData,
+        invoiceTopMargin: Number(newCompData.invoiceTopMargin) || 0,
+        sourceSchema: source,
+      });
       setNewCompData({
         id: "",
         name: "",
         companyAddress: "",
         vdNo: "",
         invoiceDescription: "",
+        invoiceTopMargin: "",
       });
       setShowCompanyForm(false);
     } catch (error) {

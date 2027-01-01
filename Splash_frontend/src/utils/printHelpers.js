@@ -27,7 +27,27 @@ export const generateInvoiceHTML = (
     ? inv.date.split("-").reverse().join(".")
     : inv?.date;
 
-  return `
+  // Şirkete özel üst boşluk (cm): yalnızca yazdırmada ve ilk sayfada uygulanır
+  const topMargin = isForEmail ? 0 : Number(company?.invoiceTopMargin) || 0;
+  const topMarginStyle =
+    topMargin > 0
+      ? `
+    <style>
+      @page { size: A4 portrait; margin: 10mm 0; }
+      @page :first { margin-top: ${topMargin}cm; }
+      @media print {
+        body { margin: 0; }
+        #invoice-render-box {
+          width: 100% !important;
+          min-height: 0 !important;
+          padding-top: 0 !important;
+          padding-bottom: 0 !important;
+        }
+      }
+    </style>`
+      : "";
+
+  return `${topMarginStyle}
     <div id="invoice-render-box" style="width: 794px; min-height: 1120px; background-color: #ffffff; color: #111827; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 32px; box-sizing: border-box; margin: 0 auto;">
       
       <!-- Üst Başlık ve Fatura Türü -->

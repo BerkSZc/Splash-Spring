@@ -74,6 +74,32 @@ export const CompanyForm = ({
           className="w-full bg-gray-800 border-2 border-gray-700 rounded-xl px-4 py-3 text-white focus:border-blue-500 outline-none transition-all uppercase"
         />
       </div>
+
+      {/* 5. Fatura Üst Boşluğu */}
+      <div className="space-y-2 md:col-span-2">
+        <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">
+          Fatura Üst Boşluğu (cm)
+        </label>
+        <input
+          type="number"
+          min="0"
+          max="15"
+          step="0.1"
+          value={newCompData.invoiceTopMargin ?? ""}
+          onChange={(e) =>
+            setNewCompData({
+              ...newCompData,
+              invoiceTopMargin: e.target.value,
+            })
+          }
+          placeholder="0"
+          className="w-full bg-gray-800 border-2 border-gray-700 rounded-xl px-4 py-3 text-white focus:border-blue-500 outline-none transition-all"
+        />
+        <p className="text-xs text-gray-500 ml-1">
+          Antetli kağıt için: fatura, ilk sayfanın üstünden bu kadar aşağıda
+          başlar. Normal çıktı için 0 bırakın.
+        </p>
+      </div>
     </div>
 
     {/* Kaydet Butonu */}

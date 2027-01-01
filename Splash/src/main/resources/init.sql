@@ -49,6 +49,7 @@ vd_no VARCHAR(50),
 company_address VARCHAR(255),
 schema_name VARCHAR(255),
 invoice_description VARCHAR(255),
+invoice_top_margin NUMERIC(4,2) DEFAULT 0,
 user_id BIGINT NOT NULL,
 FOREIGN KEY (user_id) REFERENCES app_user(id)
 );
